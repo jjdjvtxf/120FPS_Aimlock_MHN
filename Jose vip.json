@@ -1,0 +1,94 @@
+{
+  "brand": "MHN",
+  "version": "2.2.0",
+  "always_active": true,
+  "persistent": true,
+  "touch_macro": {
+    "enabled": true,
+    "trigger": "ON_FIRE_BUTTON_DOWN",
+    "action": "AUTO_DRAG_UP",
+    "vector_parameters": {
+      "start_axis_y": 1000,
+      "end_axis_y": -1000,
+      "duration_ms": 0.3,
+      "curve": "instant_flick",
+      "aimlock": 1000
+    },
+    "sensitivity_boost": {
+      "initial_y_multiplier": 3.0,
+      "decay_time_ms": 0.5
+    }
+  },
+  "modules": [
+    {
+      "id": 1,
+      "name": "TouchBoost Optimizer",
+      "enabled": true,
+      "always_active": true,
+      "level_pct": 100
+    },
+    {
+      "id": 2,
+      "name": "Touch Improvement",
+      "enabled": true,
+      "always_active": true,
+      "level_pct": 100
+    },
+    {
+      "id": 3,
+      "name": "NgenTouch",
+      "enabled": true,
+      "always_active": true,
+      "level_pct": 100
+    },
+    {
+      "id": 4,
+      "name": "Overclocking Response",
+      "enabled": true,
+      "always_active": true,
+      "level_pct": 100
+    },
+    {
+      "id": 5,
+      "name": "APEX TOUCH",
+      "enabled": true,
+      "always_active": true,
+      "level_pct": 100
+    },
+    {
+      "id": 6,
+      "name": "SetEdit",
+      "enabled": true,
+      "always_active": true,
+      "level_pct": 100
+    },
+    {
+      "id": 7,
+      "name": "SurfaceFlinger Improvement",
+      "enabled": true,
+      "always_active": true,
+      "level_pct": 100
+    },
+    {
+      "id": 8,
+      "name": "BrotX Optimizer",
+      "enabled": true,
+      "always_active": true,
+      "level_pct": 100
+    },
+    {
+      "id": 9,
+      "name": "LybKernel Module",
+      "enabled": true,
+      "always_active": true,
+      "level_pct": 100
+    },
+    {
+      "id": 10,
+      "name": "TouchX",
+      "enabled": true,
+      "always_active": true,
+      "level_pct": 100
+    }
+  ]
+}
