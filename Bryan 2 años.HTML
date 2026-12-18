@@ -406,6 +406,7 @@
           <div id="no-recoil" class="tog"><span class="dot"></span> Sin Retroceso <span class="status-badge" id="no-recoil-txt">OFF</span></div>
           <div id="flick" class="tog"><span class="dot"></span> Giro Rápido 180° <span class="status-badge" id="flick-txt">OFF</span></div>
           <div id="lock-aim" class="tog"><span class="dot"></span> Bloq. Mira Cabeza <span class="status-badge" id="lock-aim-txt">OFF</span></div>
+          <div id="damage-boost" class="tog"><span class="dot"></span> Aumento de daño <span class="status-badge" id="damage-boost-txt">OFF</span></div>
         </div>
 
         <div class="section-tag">Sistemas Internos de Modificación <span>KERNEL / ADB TWEAKS</span></div>
@@ -535,6 +536,7 @@ const defaultState = {
   noRecoil: false,
   flick: false,
   lockAim: false,
+  damageBoost: false,
   iosOn: false,
   modeProActive: false,
 
@@ -575,6 +577,7 @@ const toggleMap = [
   { key: 'noRecoil', el: document.getElementById('no-recoil'), txt: document.getElementById('no-recoil-txt') },
   { key: 'flick', el: document.getElementById('flick'), txt: document.getElementById('flick-txt') },
   { key: 'lockAim', el: document.getElementById('lock-aim'), txt: document.getElementById('lock-aim-txt') },
+  { key: 'damageBoost', el: document.getElementById('damage-boost'), txt: document.getElementById('damage-boost-txt') },
   { key: 'ngenTouch', el: document.getElementById('mod-ngentouch'), txt: document.getElementById('mod-ngentouch-txt') },
   { key: 'setEdit', el: document.getElementById('mod-setedit'), txt: document.getElementById('mod-setedit-txt') },
   { key: 'surfaceFlinger', el: document.getElementById('mod-surface'), txt: document.getElementById('mod-surface-txt') },
@@ -607,6 +610,7 @@ const dpiVal = document.getElementById('dpiVal'), fpsVal = document.getElementBy
 
 /* Actualizar estado global y contador de módulos */
 function updateMasterUI() {
+  const totalSlots = toggleMap.length + 1; // 9 toggles + iOS Bypass
   const activeToggles = toggleMap.filter(t => state[t.key]).length + (state.iosOn ? 1 : 0);
   const avgPct = Math.round(pctSlidersMap.reduce((acc, s) => acc + state[s.key], 0) / pctSlidersMap.length);
   const anyPctActive = pctSlidersMap.some(s => state[s.key] > 0);
@@ -617,7 +621,7 @@ function updateMasterUI() {
   stateText.textContent = active ? `Activo (${activeToggles} Módulos)` : 'Inactivo';
   stateText.style.color = active ? 'var(--pubg-green)' : '#6b7280';
 
-  activeModulesCount.textContent = `Módulos Activos: ${activeToggles}/9 | Potencia Motores Táctiles: ${avgPct}%`;
+  activeModulesCount.textContent = `Módulos Activos: ${activeToggles}/${totalSlots} | Potencia Motores Táctiles: ${avgPct}%`;
 }
 
 /* Sincronizar todos los toggles */
@@ -630,7 +634,7 @@ function syncAllToggles() {
   updateMasterUI();
 }
 
-/* Eventos click para los 8 toggles */
+/* Eventos click para los toggles */
 toggleMap.forEach(item => {
   item.el.addEventListener('click', () => {
     state[item.key] = !state[item.key];
@@ -731,8 +735,8 @@ function applyConfig() {
   const avgTouch = Math.round(pctSlidersMap.reduce((acc, s) => acc + state[s.key], 0) / pctSlidersMap.length);
 
   popupMsg.innerHTML = `
-    <strong>${activeCount}</strong> Módulos Internos Activos • Motores Táctiles al <strong>${avgTouch}%</strong><br>
-    FPS: <strong>${state.fps}</strong> • HZ: <strong>${state.hz}</strong> • DPI: <strong>${state.dpi}</strong>
+    <strong>${activeCount}</strong> Módulos Internos Activos • Aumento de daño: <strong>${state.damageBoost ? 'ON' : 'OFF'}</strong><br>
+    Motores Táctiles: <strong>${avgTouch}%</strong> • FPS: <strong>${state.fps}</strong> • HZ: <strong>${state.hz}</strong> • DPI: <strong>${state.dpi}</strong>
   `;
   previewPopup.style.display = 'block';
   try {
@@ -748,7 +752,7 @@ function previewConfig() {
   state.previewActive = !state.previewActive;
   if (state.previewActive) {
     const avgTouch = Math.round(pctSlidersMap.reduce((acc, s) => acc + state[s.key], 0) / pctSlidersMap.length);
-    popupMsg.textContent = `Vista previa: Potencia Táctil ${avgTouch}% • FPS ${state.fps} • HZ ${state.hz}`;
+    popupMsg.textContent = `Vista previa: Daño ${state.damageBoost ? 'ON' : 'OFF'} • Táctil ${avgTouch}% • FPS ${state.fps} • HZ ${state.hz}`;
     previewPopup.style.display = 'block';
     setTimeout(() => { previewPopup.style.display = 'none'; state.previewActive = false; }, 1600);
   } else {
